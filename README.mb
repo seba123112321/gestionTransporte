@@ -1,0 +1,27 @@
+# Gestión de Transporte (Evaluación 1 - Django)
+
+Base técnica inicial desarrollada en Python y Django para la digitalización de la gestión de rutas y viajes de transporte.
+
+## Requisitos previos
+- Python 3
+- Git
+
+## Instalación y ejecución local
+
+1. Clonar el repositorio:
+   ```bash
+   git clone [https://github.com/seba123112321/gestionTransporte.git](https://github.com/seba123112321/gestionTransporte.git)
+   cd gestionTransporte
+
+2. Crear y activar el entorno virtual: 
+   python -m venv .venv
+# Windows (PowerShell):
+.venv\Scripts\Activate.ps1
+# Windows (CMD):
+.venv\Scripts\activate.bat
+
+3. Instalar dependencias:
+pip install -r requirements.txt
+
+4. Ejecutar el servidor de desarrollo
+python manage.py runserver
