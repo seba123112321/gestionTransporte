@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}Confirmar eliminación{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <div class="card border-danger shadow-sm">
+      <div class="card-header bg-danger text-white">
+        <h1 class="h5 mb-0">Confirmar eliminación</h1>
+      </div>
+      <div class="card-body">
+        <p class="mb-3">¿Seguro que deseas eliminar el siguiente registro?</p>
+        <div class="alert alert-light border">
+          <strong>{{ object }}</strong>
+        </div>
+        <form method="post" class="d-flex gap-2">
+          {% csrf_token %}
+          <button type="submit" class="btn btn-danger">Sí, eliminar</button>
+          <a href="{{ url_cancelar }}" class="btn btn-secondary">Cancelar</a>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,5 @@
+{% extends "app_transporte/form_base.html" %}
+{% block title %}{% if object %}Editar conductor{% else %}Nuevo conductor{% endif %}{% endblock %}
+{% with titulo_pagina=object|yesno:"Editar conductor,Registrar conductor" url_cancelar="/conductores/" %}
+  {{ block.super }}
+{% endwith %}

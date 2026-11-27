@@ -1,0 +1,5 @@
+{% extends "app_transporte/form_base.html" %}
+{% block title %}{% if object %}Editar viaje{% else %}Nuevo viaje{% endif %}{% endblock %}
+{% with titulo_pagina=object|yesno:"Editar viaje,Programar viaje" url_cancelar="/viajes/" %}
+  {{ block.super }}
+{% endwith %}

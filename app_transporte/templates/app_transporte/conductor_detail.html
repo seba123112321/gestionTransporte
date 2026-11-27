@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Detalle de conductor{% endblock %}
+{% block content %}
+<div class="card shadow-sm">
+  <div class="card-header bg-white d-flex justify-content-between align-items-center">
+    <h1 class="h4 mb-0">Conductor: {{ conductor.nombre }} {{ conductor.apellido }}</h1>
+    <a href="{% url 'conductor_list' %}" class="btn btn-sm btn-outline-secondary">Volver al listado</a>
+  </div>
+  <div class="card-body">
+    <dl class="row mb-0">
+      <dt class="col-sm-3">RUT</dt><dd class="col-sm-9">{{ conductor.rut }}</dd>
+      <dt class="col-sm-3">Licencia</dt><dd class="col-sm-9">{{ conductor.licencia }}</dd>
+      <dt class="col-sm-3">Teléfono</dt><dd class="col-sm-9">{{ conductor.telefono|default:"-" }}</dd>
+      <dt class="col-sm-3">Estado</dt><dd class="col-sm-9">{% if conductor.activo %}Activo{% else %}Inactivo{% endif %}</dd>
+    </dl>
+  </div>
+  <div class="card-footer bg-white d-flex gap-2">
+    <a href="{% url 'conductor_update' conductor.pk %}" class="btn btn-primary btn-sm">Editar</a>
+    <a href="{% url 'conductor_delete' conductor.pk %}" class="btn btn-danger btn-sm">Eliminar</a>
+  </div>
+</div>
+{% endblock %}

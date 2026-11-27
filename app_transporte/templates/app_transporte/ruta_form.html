@@ -1,0 +1,5 @@
+{% extends "app_transporte/form_base.html" %}
+{% block title %}{% if object %}Editar ruta{% else %}Nueva ruta{% endif %}{% endblock %}
+{% with titulo_pagina=object|yesno:"Editar ruta,Registrar ruta" url_cancelar="/rutas/" %}
+  {{ block.super }}
+{% endwith %}

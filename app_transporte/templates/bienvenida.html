@@ -1,71 +1,182 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ nombre_sistema }}</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 0;
-            background-color: #f4f6f9;
-            color: #1f2937;
-        }
-        .contenedor {
-            max-width: 760px;
-            margin: 48px auto;
-            background: #ffffff;
-            padding: 32px;
-            border-radius: 10px;
-            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
-        }
-        .etiqueta {
-            display: inline-block;
-            background-color: #e0f2fe;
-            color: #0369a1;
-            font-size: 13px;
-            font-weight: bold;
-            padding: 6px 12px;
-            border-radius: 999px;
-            margin-bottom: 12px;
-        }
-        h1 {
-            margin: 0 0 8px;
-            font-size: 28px;
-        }
-        .subtitulo {
-            color: #4b5563;
-            margin-top: 0;
-        }
-        ul {
-            line-height: 1.7;
-        }
-        .pie {
-            margin-top: 24px;
-            padding-top: 16px;
-            border-top: 1px solid #e5e7eb;
-            font-size: 14px;
-            color: #6b7280;
-        }
-    </style>
-</head>
-<body>
-    <main class="contenedor">
-        <span class="etiqueta">Gestión de Transporte</span>
-        <h1>{{ nombre_sistema }}</h1>
-        <p class="subtitulo">{{ subtitulo }}</p>
-        <p>{{ descripcion }}</p>
+{% extends "base.html" %}
 
-        <h2>Lineamientos base del sistema</h2>
-        <ul>
-            {% for item in alcance_base %}
-                <li>{{ item }}</li>
-            {% endfor %}
-        </ul>
+{% block title %}Inicio | Gestión de Transporte{% endblock %}
 
-        <div class="pie">
-            Base inicial operativa en Django · Ruta principal activa.
+{% block content %}
+<style>
+  .hero-transporte {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #2563eb 100%);
+    border-radius: 1.25rem;
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-transporte::after {
+    content: "";
+    position: absolute;
+    right: -60px;
+    top: -60px;
+    width: 260px;
+    height: 260px;
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: 50%;
+  }
+  .module-card {
+    border: 1px solid #e2e8f0;
+    border-radius: 1rem;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    background: #ffffff;
+  }
+  .module-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px rgba(15, 23, 42, 0.08);
+  }
+  .icon-pill {
+    width: 48px;
+    height: 48px;
+    border-radius: 0.85rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.35rem;
+    font-weight: 700;
+  }
+</style>
+
+<div class="container py-4">
+  <!-- Hero Principal -->
+  <div class="hero-transporte p-4 p-md-5 mb-5 shadow-sm">
+    <div class="row align-items-center">
+      <div class="col-lg-8">
+        <span class="badge bg-light text-primary fw-semibold px-3 py-2 mb-3 rounded-pill">
+         APP_TRANSPORTE
+        </span>
+        <h1 class="display-5 fw-bold mb-3">Sistema de Gestión de Transporte</h1>
+        <p class="lead text-white-50 mb-4">
+          Control centralizado de conductores, flota de vehículos, planificación de rutas
+          y programación de viajes con persistencia relacional e interfaz REST integrada.
+        </p>
+        <div class="d-flex flex-wrap gap-2">
+          <a href="{% url 'viaje_list' %}" class="btn btn-light btn-lg fw-semibold text-primary px-4">
+            Gestionar Viajes
+          </a>
+          <a href="/api/" class="btn btn-outline-light btn-lg px-4">
+            Explorar API REST
+          </a>
         </div>
-    </main>
-</body>
-</html>
+      </div>
+      <div class="col-lg-4 d-none d-lg-block text-end">
+        <div class="p-4 rounded-4 bg-white bg-opacity-10 border border-white border-opacity-25 text-start">
+          <p class="small text-uppercase text-white-50 fw-semibold mb-2">Flujo recomendado</p>
+          <ol class="mb-0 ps-3 small text-white">
+            <li class="mb-1">Registrar conductores habilitados</li>
+            <li class="mb-1">Definir rutas origen / destino</li>
+            <li class="mb-1">Dar de alta vehículos de flota</li>
+            <li>Programar y monitorear viajes</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Módulos Principales -->
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="h4 fw-bold text-dark mb-0">Módulos del Sistema</h2>
+    <span class="text-muted small">Acceso directo a operaciones CRUD</span>
+  </div>
+
+  <div class="row g-4 mb-5">
+    <!-- Conductores -->
+    <div class="col-md-6 col-xl-3">
+      <div class="card module-card h-100 p-3">
+        <div class="card-body d-flex flex-column">
+          <div class="icon-pill bg-primary bg-opacity-10 text-primary mb-3">
+            C
+          </div>
+          <h3 class="h5 fw-bold">Conductores</h3>
+          <p class="text-muted small flex-grow-1">
+            Administración de personal, validación de RUT, clase de licencia y disponibilidad.
+          </p>
+          <div class="d-grid gap-2 mt-3">
+            <a href="{% url 'conductor_list' %}" class="btn btn-primary btn-sm">Ver listado</a>
+            <a href="{% url 'conductor_create' %}" class="btn btn-outline-primary btn-sm">+ Nuevo conductor</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Vehículos -->
+    <div class="col-md-6 col-xl-3">
+      <div class="card module-card h-100 p-3">
+        <div class="card-body d-flex flex-column">
+          <div class="icon-pill bg-success bg-opacity-10 text-success mb-3">
+            V
+          </div>
+          <h3 class="h5 fw-bold">Vehículos</h3>
+          <p class="text-muted small flex-grow-1">
+            Control de patentes, marca, modelo, capacidad de carga/pasajeros y asignación.
+          </p>
+          <div class="d-grid gap-2 mt-3">
+            <a href="{% url 'vehiculo_list' %}" class="btn btn-success btn-sm">Ver listado</a>
+            <a href="{% url 'vehiculo_create' %}" class="btn btn-outline-success btn-sm">+ Nuevo vehículo</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Rutas -->
+    <div class="col-md-6 col-xl-3">
+      <div class="card module-card h-100 p-3">
+        <div class="card-body d-flex flex-column">
+          <div class="icon-pill bg-warning bg-opacity-10 text-warning mb-3">
+            R
+          </div>
+          <h3 class="h5 fw-bold">Rutas</h3>
+          <p class="text-muted small flex-grow-1">
+            Catálogo de trayectos con código único, puntos de origen/destino, distancia y tiempos.
+          </p>
+          <div class="d-grid gap-2 mt-3">
+            <a href="{% url 'ruta_list' %}" class="btn btn-warning btn-sm text-dark fw-semibold">Ver listado</a>
+            <a href="{% url 'ruta_create' %}" class="btn btn-outline-secondary btn-sm">+ Nueva ruta</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Viajes -->
+    <div class="col-md-6 col-xl-3">
+      <div class="card module-card h-100 p-3">
+        <div class="card-body d-flex flex-column">
+          <div class="icon-pill bg-info bg-opacity-10 text-info mb-3">
+            T
+          </div>
+          <h3 class="h5 fw-bold">Viajes</h3>
+          <p class="text-muted small flex-grow-1">
+            Asignación operativa vinculando ruta, vehículo, conductor, horarios y estado.
+          </p>
+          <div class="d-grid gap-2 mt-3">
+            <a href="{% url 'viaje_list' %}" class="btn btn-info btn-sm text-white fw-semibold">Ver listado</a>
+            <a href="{% url 'viaje_create' %}" class="btn btn-outline-info btn-sm">+ Programar viaje</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Barra inferior de servicios -->
+  <div class="card border-0 bg-light rounded-4 p-4">
+    <div class="row align-items-center g-3">
+      <div class="col-md-8">
+        <h3 class="h6 fw-bold mb-1">Integración y Administración</h3>
+        <p class="text-muted small mb-0">
+          Consulta los endpoints JSON mediante Django REST Framework o gestiona registros desde el panel administrativo.
+        </p>
+      </div>
+      <div class="col-md-4 text-md-end d-flex flex-wrap gap-2 justify-content-md-end">
+        <a href="/api/" class="btn btn-dark btn-sm">API Root (/api/)</a>
+        <a href="/admin/" class="btn btn-outline-dark btn-sm">Admin Django</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}    

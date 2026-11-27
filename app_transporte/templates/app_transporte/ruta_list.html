@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Rutas{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3 mb-0">Rutas</h1>
+  <a href="{% url 'ruta_create' %}" class="btn btn-primary">+ Nueva ruta</a>
+</div>
+<div class="card shadow-sm">
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+      <thead class="table-light">
+        <tr>
+          <th>Código</th>
+          <th>Trayecto</th>
+          <th>Distancia (km)</th>
+          <th>Duración (min)</th>
+          <th>Estado</th>
+          <th class="text-end">Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in rutas %}
+        <tr>
+          <td>{{ r.codigo }}</td>
+          <td>{{ r.origen }} → {{ r.destino }}</td>
+          <td>{{ r.distancia_km }}</td>
+          <td>{{ r.duracion_estimada_min }}</td>
+          <td>
+            {% if r.activa %}
+              <span class="badge bg-success">Activa</span>
+            {% else %}
+              <span class="badge bg-secondary">Inactiva</span>
+            {% endif %}
+          </td>
+          <td class="text-end">
+            <a href="{% url 'ruta_detail' r.pk %}" class="btn btn-sm btn-outline-secondary">Detalle</a>
+            <a href="{% url 'ruta_update' r.pk %}" class="btn btn-sm btn-outline-primary">Editar</a>
+            <a href="{% url 'ruta_delete' r.pk %}" class="btn btn-sm btn-outline-danger">Eliminar</a>
+          </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="6" class="text-center py-4 text-muted">No hay rutas registradas.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

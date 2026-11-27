@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Detalle de vehículo{% endblock %}
+{% block content %}
+<div class="card shadow-sm">
+  <div class="card-header bg-white d-flex justify-content-between align-items-center">
+    <h1 class="h4 mb-0">Vehículo: {{ vehiculo.patente }}</h1>
+    <a href="{% url 'vehiculo_list' %}" class="btn btn-sm btn-outline-secondary">Volver al listado</a>
+  </div>
+  <div class="card-body">
+    <dl class="row mb-0">
+      <dt class="col-sm-3">Marca / Modelo</dt><dd class="col-sm-9">{{ vehiculo.marca }} {{ vehiculo.modelo }}</dd>
+      <dt class="col-sm-3">Año</dt><dd class="col-sm-9">{{ vehiculo.anio }}</dd>
+      <dt class="col-sm-3">Capacidad</dt><dd class="col-sm-9">{{ vehiculo.capacidad }}</dd>
+      <dt class="col-sm-3">Estado</dt><dd class="col-sm-9">{{ vehiculo.get_estado_display }}</dd>
+      <dt class="col-sm-3">Conductor asignado</dt><dd class="col-sm-9">{{ vehiculo.conductor_asignado|default:"Sin asignar" }}</dd>
+    </dl>
+  </div>
+  <div class="card-footer bg-white d-flex gap-2">
+    <a href="{% url 'vehiculo_update' vehiculo.pk %}" class="btn btn-primary btn-sm">Editar</a>
+    <a href="{% url 'vehiculo_delete' vehiculo.pk %}" class="btn btn-danger btn-sm">Eliminar</a>
+  </div>
+</div>
+{% endblock %}

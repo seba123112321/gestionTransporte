@@ -1,0 +1,5 @@
+{% extends "app_transporte/form_base.html" %}
+{% block title %}{% if object %}Editar vehículo{% else %}Nuevo vehículo{% endif %}{% endblock %}
+{% with titulo_pagina=object|yesno:"Editar vehículo,Registrar vehículo" url_cancelar="/vehiculos/" %}
+  {{ block.super }}
+{% endwith %}
