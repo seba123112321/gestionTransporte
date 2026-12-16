@@ -1,0 +1,20 @@
+[
+{
+  "model": "auth.user",
+  "pk": 1,
+  "fields": {
+    "password": "pbkdf2_sha256$1500000$GA7IWUbfk9XXaIOB5LgNEG$OZEX1qbruZoRrg+kM/dtw+5+iB6caXhTcjrj2tS0mgc=",
+    "last_login": "2026-12-16T13:11:25.055Z",
+    "is_superuser": true,
+    "username": "admin",
+    "first_name": "",
+    "last_name": "",
+    "email": "user@admin.cl",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2026-12-16T13:09:59.596Z",
+    "groups": [],
+    "user_permissions": []
+  }
+}
+]

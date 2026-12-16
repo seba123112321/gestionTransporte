@@ -1,2 +1,5 @@
-CREATE USER IF NOT EXISTS 'transporte_user'@'localhost' IDENTIFIED BY 'colocarContraseñaAqui';
-CREATE USER IF NOT EXISTS 'transporte_user'@'127.0.0.1' IDENTIFIED BY 'colocarContraseñaAqui';
+CREATE USER IF NOT EXISTS 'transporte_user'@'localhost' IDENTIFIED BY 'CLAVE_EN_ARCHIVO_ENV';
+CREATE USER IF NOT EXISTS 'transporte_user'@'127.0.0.1' IDENTIFIED BY 'CLAVE_EN_ARCHIVO_ENV';
+
+ALTER USER 'transporte_user'@'localhost' IDENTIFIED BY 'CLAVE_EN_ARCHIVO_ENV';
+ALTER USER 'transporte_user'@'127.0.0.1' IDENTIFIED BY 'CLAVE_EN_ARCHIVO_ENV';

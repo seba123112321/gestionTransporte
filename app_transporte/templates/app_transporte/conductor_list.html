@@ -3,7 +3,9 @@
 {% block content %}
 <div class="d-flex justify-content-between align-items-center mb-3">
   <h1 class="h3 mb-0">Conductores</h1>
-  <a href="{% url 'conductor_create' %}" class="btn btn-primary">+ Nuevo conductor</a>
+  {% if perms.app_transporte.add_conductor %}
+    <a href="{% url 'conductor_create' %}" class="btn btn-primary">+ Nuevo conductor</a>
+  {% endif %}
 </div>
 <div class="card shadow-sm">
   <div class="table-responsive">
@@ -31,9 +33,15 @@
             {% endif %}
           </td>
           <td class="text-end">
-            <a href="{% url 'conductor_detail' c.pk %}" class="btn btn-sm btn-outline-secondary">Detalle</a>
-            <a href="{% url 'conductor_update' c.pk %}" class="btn btn-sm btn-outline-primary">Editar</a>
-            <a href="{% url 'conductor_delete' c.pk %}" class="btn btn-sm btn-outline-danger">Eliminar</a>
+            {% if perms.app_transporte.view_conductor %}
+              <a href="{% url 'conductor_detail' c.pk %}" class="btn btn-sm btn-outline-secondary">Detalle</a>
+            {% endif %}
+            {% if perms.app_transporte.change_conductor %}
+              <a href="{% url 'conductor_update' c.pk %}" class="btn btn-sm btn-outline-primary">Editar</a>
+            {% endif %}
+            {% if perms.app_transporte.delete_conductor %}
+              <a href="{% url 'conductor_delete' c.pk %}" class="btn btn-sm btn-outline-danger">Eliminar</a>
+            {% endif %}
           </td>
         </tr>
         {% empty %}

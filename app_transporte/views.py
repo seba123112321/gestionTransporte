@@ -1,3 +1,5 @@
+from django.contrib.auth.decorators import login_required
+from django.contrib.auth.mixins import LoginRequiredMixin, PermissionRequiredMixin
 from django.shortcuts import render
 from django.urls import reverse_lazy
 from django.views.generic import (
@@ -19,6 +21,7 @@ from .serializers import (
 )
 
 
+@login_required
 def bienvenida(request):
     nombre_sistema = "Sistema de Gestión de Transporte"
     descripcion = (
@@ -73,142 +76,182 @@ class ViajeViewSet(viewsets.ModelViewSet):
 # --- CRUD Web: Conductor ---
 
 
-class ConductorListView(ListView):
+class ConductorListView(LoginRequiredMixin, PermissionRequiredMixin, ListView):
     model = Conductor
     template_name = "app_transporte/conductor_list.html"
     context_object_name = "conductores"
+    permission_required = "app_transporte.view_conductor"
+    raise_exception = True
 
 
-class ConductorDetailView(DetailView):
+class ConductorDetailView(LoginRequiredMixin, PermissionRequiredMixin, DetailView):
     model = Conductor
     template_name = "app_transporte/conductor_detail.html"
     context_object_name = "conductor"
+    permission_required = "app_transporte.view_conductor"
+    raise_exception = True
 
 
-class ConductorCreateView(CreateView):
+class ConductorCreateView(LoginRequiredMixin, PermissionRequiredMixin, CreateView):
     model = Conductor
     form_class = ConductorForm
     template_name = "app_transporte/conductor_form.html"
     success_url = reverse_lazy("conductor_list")
+    permission_required = "app_transporte.add_conductor"
+    raise_exception = True
 
 
-class ConductorUpdateView(UpdateView):
+class ConductorUpdateView(LoginRequiredMixin, PermissionRequiredMixin, UpdateView):
     model = Conductor
     form_class = ConductorForm
     template_name = "app_transporte/conductor_form.html"
     success_url = reverse_lazy("conductor_list")
+    permission_required = "app_transporte.change_conductor"
+    raise_exception = True
 
 
-class ConductorDeleteView(DeleteView):
+class ConductorDeleteView(LoginRequiredMixin, PermissionRequiredMixin, DeleteView):
     model = Conductor
     template_name = "app_transporte/conductor_confirm_delete.html"
     context_object_name = "conductor"
     success_url = reverse_lazy("conductor_list")
+    permission_required = "app_transporte.delete_conductor"
+    raise_exception = True
 
 
 # --- CRUD Web: Vehiculo ---
 
 
-class VehiculoListView(ListView):
+class VehiculoListView(LoginRequiredMixin, PermissionRequiredMixin, ListView):
     model = Vehiculo
     template_name = "app_transporte/vehiculo_list.html"
     context_object_name = "vehiculos"
+    permission_required = "app_transporte.view_vehiculo"
+    raise_exception = True
 
 
-class VehiculoDetailView(DetailView):
+class VehiculoDetailView(LoginRequiredMixin, PermissionRequiredMixin, DetailView):
     model = Vehiculo
     template_name = "app_transporte/vehiculo_detail.html"
     context_object_name = "vehiculo"
+    permission_required = "app_transporte.view_vehiculo"
+    raise_exception = True
 
 
-class VehiculoCreateView(CreateView):
+class VehiculoCreateView(LoginRequiredMixin, PermissionRequiredMixin, CreateView):
     model = Vehiculo
     form_class = VehiculoForm
     template_name = "app_transporte/vehiculo_form.html"
     success_url = reverse_lazy("vehiculo_list")
+    permission_required = "app_transporte.add_vehiculo"
+    raise_exception = True
 
 
-class VehiculoUpdateView(UpdateView):
+class VehiculoUpdateView(LoginRequiredMixin, PermissionRequiredMixin, UpdateView):
     model = Vehiculo
     form_class = VehiculoForm
     template_name = "app_transporte/vehiculo_form.html"
     success_url = reverse_lazy("vehiculo_list")
+    permission_required = "app_transporte.change_vehiculo"
+    raise_exception = True
 
 
-class VehiculoDeleteView(DeleteView):
+class VehiculoDeleteView(LoginRequiredMixin, PermissionRequiredMixin, DeleteView):
     model = Vehiculo
     template_name = "app_transporte/vehiculo_confirm_delete.html"
     context_object_name = "vehiculo"
     success_url = reverse_lazy("vehiculo_list")
+    permission_required = "app_transporte.delete_vehiculo"
+    raise_exception = True
 
 
 # --- CRUD Web: Ruta ---
 
 
-class RutaListView(ListView):
+class RutaListView(LoginRequiredMixin, PermissionRequiredMixin, ListView):
     model = Ruta
     template_name = "app_transporte/ruta_list.html"
     context_object_name = "rutas"
+    permission_required = "app_transporte.view_ruta"
+    raise_exception = True
 
 
-class RutaDetailView(DetailView):
+class RutaDetailView(LoginRequiredMixin, PermissionRequiredMixin, DetailView):
     model = Ruta
     template_name = "app_transporte/ruta_detail.html"
     context_object_name = "ruta"
+    permission_required = "app_transporte.view_ruta"
+    raise_exception = True
 
 
-class RutaCreateView(CreateView):
+class RutaCreateView(LoginRequiredMixin, PermissionRequiredMixin, CreateView):
     model = Ruta
     form_class = RutaForm
     template_name = "app_transporte/ruta_form.html"
     success_url = reverse_lazy("ruta_list")
+    permission_required = "app_transporte.add_ruta"
+    raise_exception = True
 
 
-class RutaUpdateView(UpdateView):
+class RutaUpdateView(LoginRequiredMixin, PermissionRequiredMixin, UpdateView):
     model = Ruta
     form_class = RutaForm
     template_name = "app_transporte/ruta_form.html"
     success_url = reverse_lazy("ruta_list")
+    permission_required = "app_transporte.change_ruta"
+    raise_exception = True
 
 
-class RutaDeleteView(DeleteView):
+class RutaDeleteView(LoginRequiredMixin, PermissionRequiredMixin, DeleteView):
     model = Ruta
     template_name = "app_transporte/ruta_confirm_delete.html"
     context_object_name = "ruta"
     success_url = reverse_lazy("ruta_list")
+    permission_required = "app_transporte.delete_ruta"
+    raise_exception = True
 
 
 # --- CRUD Web: Viaje ---
 
 
-class ViajeListView(ListView):
+class ViajeListView(LoginRequiredMixin, PermissionRequiredMixin, ListView):
     model = Viaje
     template_name = "app_transporte/viaje_list.html"
     context_object_name = "viajes"
+    permission_required = "app_transporte.view_viaje"
+    raise_exception = True
 
 
-class ViajeDetailView(DetailView):
+class ViajeDetailView(LoginRequiredMixin, PermissionRequiredMixin, DetailView):
     model = Viaje
     template_name = "app_transporte/viaje_detail.html"
     context_object_name = "viaje"
+    permission_required = "app_transporte.view_viaje"
+    raise_exception = True
 
 
-class ViajeCreateView(CreateView):
+class ViajeCreateView(LoginRequiredMixin, PermissionRequiredMixin, CreateView):
     model = Viaje
     form_class = ViajeForm
     template_name = "app_transporte/viaje_form.html"
     success_url = reverse_lazy("viaje_list")
+    permission_required = "app_transporte.add_viaje"
+    raise_exception = True
 
 
-class ViajeUpdateView(UpdateView):
+class ViajeUpdateView(LoginRequiredMixin, PermissionRequiredMixin, UpdateView):
     model = Viaje
     form_class = ViajeForm
     template_name = "app_transporte/viaje_form.html"
     success_url = reverse_lazy("viaje_list")
+    permission_required = "app_transporte.change_viaje"
+    raise_exception = True
 
 
-class ViajeDeleteView(DeleteView):
+class ViajeDeleteView(LoginRequiredMixin, PermissionRequiredMixin, DeleteView):
     model = Viaje
     template_name = "app_transporte/viaje_confirm_delete.html"
     context_object_name = "viaje"
     success_url = reverse_lazy("viaje_list")
+    permission_required = "app_transporte.delete_viaje"
+    raise_exception = True

@@ -141,3 +141,79 @@ Evaluación 2
    `/vehiculos/`
    `/viajes/`
  
+
+  Evaluacion 4 
+ Librerías instaladas
+
+`drf-yasg`: para la generacion automatica de documentación OpenAPI, Swagger UI y ReDoc para Django REST Framework.
+`python-dotenv`: para la lectura de variables de entorno desde el archivo `.env` en `config/settings.py`.
+
+bash
+pip install drf-yasg python-dotenv
+
+Para poder mantener las librerias actualizadas y estandarizadas para todo el equipo de desarrollo, crearemos un archivo de requerimientos con el siguiente comando:
+`pip freeze > requirements.txt`
+
+//////////////////////////////////////////7
+` Clave base de datos` 
+root123
+////////////////////////////////
+
+//// DATOS SUPER USUARIO /////////////////////////////
+Nombre de usuario (leave blank to use 'sebas'): admin
+ Dirección de correo electrónico: user@admin.cl
+ Password: admin123
+
+ GRUPOS 
+ - Consultas
+ - Operadores
+
+ usuarios 
+ manuel 
+ ContrasenaPrueba123 
+
+
+***************** 
+# GRUPOSS
+
+from django.contrib.auth.models import Group, Permission
+
+modelos = ["conductor", "vehiculo", "ruta", "viaje"]
+
+# 1. SoloLectura: solo ver (view_*)
+solo_lectura, _ = Group.objects.get_or_create(name="SoloLectura")
+solo_lectura.permissions.set(
+    Permission.objects.filter(
+        content_type__app_label="app_transporte",
+        codename__in=[f"view_{m}" for m in modelos],
+    )
+)
+
+# 2. Operador: ver, crear y editar (sin borrar)
+operador, _ = Group.objects.get_or_create(name="Operador")
+operador.permissions.set(
+    Permission.objects.filter(
+        content_type__app_label="app_transporte",
+        codename__in=[
+            *(f"view_{m}" for m in modelos),
+            *(f"add_{m}" for m in modelos),
+            *(f"change_{m}" for m in modelos),
+        ],
+    )
+)
+
+# 3. Supervisor: ver, crear, editar y borrar en app_transporte
+supervisor, _ = Group.objects.get_or_create(name="Supervisor")
+supervisor.permissions.set(
+    Permission.objects.filter(
+        content_type__app_label="app_transporte",
+        codename__in=[
+            *(f"view_{m}" for m in modelos),
+            *(f"add_{m}" for m in modelos),
+            *(f"change_{m}" for m in modelos),
+            *(f"delete_{m}" for m in modelos),
+        ],
+    )
+)
+
+print("Grupos actuales:", list(Group.objects.values_list("id", "name")))

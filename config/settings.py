@@ -32,6 +32,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'rest_framework',
     'app_transporte',
+    'drf_yasg'
 ]
 
 MIDDLEWARE = [
@@ -133,4 +134,30 @@ MAILERS = {
     'default': {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
+}
+
+# Para el inicio de sesion 
+LOGIN_URL = 'login'
+LOGIN_REDIRECT_URL = 'bienvenida'
+LOGOUT_REDIRECT_URL = 'login'
+
+
+SESSION_COOKIE_AGE = 3600  # 1 hora 
+SESSION_SAVE_EVERY_REQUEST = False
+
+
+# Django REST Framework
+REST_FRAMEWORK = {
+    "DEFAULT_AUTHENTICATION_CLASSES": [
+        "rest_framework.authentication.SessionAuthentication",
+        "rest_framework.authentication.BasicAuthentication",
+    ],
+    "DEFAULT_PERMISSION_CLASSES": [
+        "rest_framework.permissions.IsAuthenticatedOrReadOnly",
+    ],
+}
+
+# Configuración Swagger / ReDoc (drf-yasg)
+SWAGGER_SETTINGS = {
+    "USE_SESSION_AUTH": True,
 }
